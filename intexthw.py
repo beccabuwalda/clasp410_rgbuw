@@ -13,7 +13,7 @@ Lx = 20e3 #Length of domain in x-direction
 Ly = 10e3 #Length of domain in y-direction
 
 #Discretize in x and y direction
-x = np.arange(0,Lx+dx,dx) 
+x = np.arange(0,Lx+dx,dx)
 y = np.arange(0,Ly+dy, dy)
 
 #making reduced interior to define K matrix interior (minus boundary conditions)
@@ -35,7 +35,6 @@ wells_left = [np.array([0,3,6,8])*1e3, np.array([967, 985,1000,990])]
 wells_right=[np.array([1,4,9])*1e3, np.array([965, 995, 970])]
 
 #finding the hydropotentials filled in on left and right sides
-
 potential_left = interpolate.interp1d(wells_left[0], wells_left[1], kind='linear',fill_value="extrapolate") (y)
 potential_right = interpolate.interp1d(wells_right[0], wells_right[1], kind='linear', fill_value="extrapolate") (y)
 print(f"this is left {potential_left}")
@@ -43,7 +42,7 @@ print(f"this is right {potential_right}")
 
 #Added by Makayla!! :)
 #finding hydropotentials on top and bottom, added my Makayla as in class partner assignment
-potential_top = interpolate.interp1d(np.array([x[0], x[-1]]), np.array([potential_left[-1], potential_right[-1]]), 
+potential_top = interpolate.interp1d(np.array([x[0], x[-1]]), np.array([potential_left[-1], potential_right[-1]]),
                                     kind='linear',fill_value="extrapolate") (x)
 potential_bottom = interpolate.interp1d(np.array([x[0], x[-1]]), np.array([potential_left[0], potential_right[0]]),
                                     kind='linear',fill_value="extrapolate") (x)
@@ -54,7 +53,7 @@ print(f"this is top {potential_top}")
 K_format_x =[(np.ones(Nx)*-2), np.ones(Nx), np.ones(Nx)] #setting up series of -2 for all interior values minus the boundary conditions in x
 K_format_y =[(np.ones(Ny)*-2), np.ones(Ny), np.ones(Ny)] #setting up series of -2 for all interior values minus the boundary condutuibs in y
 
-Dxx = spdiags(K_format_x,[0,-1,1], Nx, Nx)/(dx**2) 
+Dxx = spdiags(K_format_x,[0,-1,1], Nx, Nx)/(dx**2)
 Dyy = spdiags(K_format_y,[0,-1,1], Ny, Ny)/(dy**2)
 
 #use nx and ny (number of interior points) for the indentity matrices
@@ -95,7 +94,7 @@ print("first rhs 10 elements", rhs_array[0:20])
 
 #Solving for hydropotential
 
-#1. Solve for the linear system L * Phi interior = rhs_array 
+#1. Solve for the linear system L * Phi interior = rhs_array
 hydro_interior_flat = -sp.linalg.spsolve(L, rhs_array)
 
 #2. Now we need to take our flattened product and reshape it back to 2D system using Fortran order 'F' to match the product
@@ -138,7 +137,7 @@ dhydro_dy, dhydro_dx =  np.gradient(hydro, dy, dx)
 #[hydro = our full array of hydropotentials, 1e3 m resolution in x direction, 1e3 m resolution in y direction], we want to make a gradient of moving hydropotential (e.g., hydroconductivity, relative to porous material) in our space at a 1000 m resolution
 
 
-#plume advection and uncertainty in hydroconductivity analysis 
+#plume advection and uncertainty in hydroconductivity analysis
 def track_plume(K_h, dt=60, max_days=20000):
     '''
     Advects a particle from the spill site (2.5 km, 7.5 km) until it reaches
@@ -159,7 +158,7 @@ def track_plume(K_h, dt=60, max_days=20000):
     '''
     g = 9.81 #m/s^2 gravity
 
-    #Darcy law velocity components (m/s) 
+    #Darcy law velocity components (m/s)
     vx = -(K_h / g) * dhydro_dx
     vy = -(K_h / g) * dhydro_dy
 
@@ -263,9 +262,6 @@ for i, K_val in enumerate(K_values):
 plt.colorbar(c, label='Hydropotential (m^2/s^2)')
 plt.tight_layout()
 plt.show()
-#Added by Makayla!! :)
 
-potential_top = interpolate.interp1d(np.array([x[0], x[-1]]), np.array([potential_left[0], potential_right[0]]), 
-                                     kind='linear',fill_value="extrapolate") (x)
-potential_bottom = interpolate.interp1d(np.array([x[-1], x[-1]]), np.array([potential_left[-1], potential_right[-1]]),
-                                         kind='linear',fill_value="extrapolate") (x)
+# Added by jackson for the in-class assigment!
+print("Lab is done! Gg becca :) - Jackson")
