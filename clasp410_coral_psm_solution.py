@@ -385,3 +385,24 @@ for label, Y_g, Y_n in [("Model A (White Noise)", Y_white_gfb, Y_white_nel),
     print(f"{label} -> NEL: {pct_in_n:.1f}% months within ±2*SE ({tol_nel:.5f}), "
           f"mean_err={np.mean(err_n):.5f}, mean_std={emp_std_n:.4f} (target={std_res_nel:.4f})")
 
+##adding growth parameters as a function to the Sr/Ca model-- Does growth truncation explain reversal summers better?
+with open("magnetic_corals_growth_params.csv", mode="r", newline="", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        growth_years.append(int(row["year"]))
+        gfb_calc.append(float(row["gfb_calc"]))
+        gfb_ext.append(float(row["gfb_ext"]))
+        gfb_den.append(float(row["gfb_den"]))
+        nel_calc.append(float(row["nel_calc"]))
+        nel_ext.append(float(row["nel_ext"]))
+        nel_den.append(float(row["nel_den"]))
+
+growth_years = np.array(growth_years, dtype=int)
+gfb_calc = np.array(gfb_calc, dtype=float)
+gfb_ext  = np.array(gfb_ext, dtype=float)
+gfb_den  = np.array(gfb_den, dtype=float)
+nel_calc = np.array(nel_calc, dtype=float)
+nel_ext  = np.array(nel_ext, dtype=float)
+nel_den  = np.array(nel_den, dtype=float)
+
+print(f"Loaded {len(growth_years)} annual growth records ({growth_years[0]}–{growth_years[-1]})")
